@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #FFFFFF;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #7C3AED;
+  color: white;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-sm transition-all duration-200;
+  }
+  .btn-grad {
+    @apply bg-grad-brand text-white shadow-glow hover:-translate-y-0.5 hover:shadow-lg;
+  }
+  .btn-outline {
+    @apply border border-border text-navy hover:border-brand-blue hover:text-brand-blue bg-white;
+  }
+  .btn-outline-light {
+    @apply border border-white/30 text-white hover:border-white hover:bg-white/10;
+  }
+  .btn-gold {
+    @apply bg-grad-gold text-navy shadow-soft hover:-translate-y-0.5;
+  }
+  .btn-dark {
+    @apply bg-navy text-white hover:bg-navy-2;
+  }
+  .eyebrow {
+    @apply uppercase text-xs font-bold tracking-[0.12em] text-brand-violet flex items-center gap-2;
+  }
+  .card {
+    @apply bg-white border border-border rounded-3xl shadow-card transition-all duration-300;
+  }
+  .card:hover {
+    @apply shadow-card-hover -translate-y-1 border-brand-blue/20;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+}
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563EB, #7C3AED);
+  z-index: 100;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
